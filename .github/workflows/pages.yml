@@ -31,6 +31,8 @@ jobs:
           mkdir -p _site/demo
           cp docs/demo/index.html _site/demo/index.html
           cp docs/demo/index.html _site/index.html
+          cp docs/demo/preview.png _site/demo/preview.png
+          cp docs/demo/preview.png _site/preview.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
