@@ -1,45 +1,43 @@
-# Study guide: Supply Chain Agent OS
+# Study guide: Supply Chain Agent OS (v0.2.0)
 
-Shortest path to explain this repo in an interview. Project first, then theory.
+Shortest path to explain this repository in a technical interview or design review. Project first, then theory.
 
 ## One-sentence story
 
-"A multi-agent supply-chain system where a planner routes questions to a RAG researcher, a read-only SQL analyst and an optimiser, a critic checks grounding, a human approves external actions, and 30 golden evals prove it works — all local, no API key, $0 per run."
+"A production-style multi-agent supply-chain system where a planner routes questions across hybrid RAG, parameterised read-only SQL, and inventory/route/freight optimisers, a critic scores numeric faithfulness, external actions halt at a persistent SQLite human-approval gate, and a 64-case golden eval harness with CI regression gates proves it works — running locally at $0.00 with an optional pluggable LLM adapter."
 
-## The four layers (memorise)
+## The four layers
 
-1. **Software core** — FastAPI, Pydantic schemas, pytest, Docker, GitHub Actions CI.
-2. **Production RAG** — hybrid BM25 + TF-IDF, rank fusion, rerank, citations, refusal.
-3. **Agents + MCP** — planner/researcher/analyst/optimiser/critic state machine, human approval, 5 MCP tools.
-4. **Evals + LLMOps** — 30 golden cases, guardrail tests, tracing, latency p50/p95, cost.
+1. **Software core & UX** — FastAPI, SSE step streaming, built-in interactive Web Dashboard (`/`), Pydantic v2 schemas, persistent SQLite audit store, pytest + coverage, Ruff, Docker, GitHub Actions matrix CI (Python 3.11–3.13).
+2. **Production RAG** — Hybrid BM25 + TF-IDF cosine behind a swappable `VectorBackend` protocol, reciprocal-rank fusion (RRF), domain synonym expansion (BEV, H2/FCEV, ROP, EOQ, intermodal, reefer), section-aware overlapping chunking, indirect-injection chunk screening, citations, calibrated refusal, and Recall@3 / MRR@3 / nDCG@3 metrics.
+3. **Agents + Full MCP** — Typed planner/researcher/analyst/optimiser/critic state machine, persistent single-use human approval gate, optional `LLMProvider` adapter, and a zero-dependency MCP JSON-RPC 2.0 server exposing 8 allow-listed tools, resources (`schema`, `eval-report`, docs), and prompt templates.
+4. **Evals & LLMOps** — 64 golden cases across 7 categories, numeric faithfulness scoring, per-step latency p50/p95 tracing, cost reporting, and reproducible chart generation.
 
 ## Key formulas by hand
 
-- BM25 term score: `IDF x f(k1+1) / (f + k1(1-b+b x doclen/avglen))`, k1=1.5, b=0.75.
-- TF-IDF weight: `(1+ln tf) x IDF`, cosine similarity between query and document vectors.
-- Reciprocal rank fusion: `score += 1/(60+rank)` from each retriever.
-- EOQ: `sqrt(2 x annual demand x order cost / holding cost)`. Example: sqrt(2x5000x60/4.5)=365.1 units.
-- Safety stock: `z x daily demand std x sqrt(lead time)`. Reorder point: `daily demand x lead time + safety stock`.
-- 2-opt: reverse a route segment if total distance falls; repeat until no improvement.
+- **BM25 term score**: `IDF * f*(k1+1) / (f + k1*(1 - b + b * doclen/avglen))`, `k1=1.5`, `b=0.75`.
+- **TF-IDF weight**: `(1 + ln tf) * IDF`, L2-normalised cosine similarity.
+- **Reciprocal Rank Fusion (RRF)**: `score += 1 / (60 + rank)` across BM25 and vector rankings.
+- **IR quality**: `MRR@k = 1 / rank`, `nDCG@k = 1 / log2(rank + 1)` for single-relevant-doc ranking.
+- **EOQ**: `sqrt(2 * annual_demand * order_cost / holding_cost)`. Example: `sqrt(2*5000*60/4.5) = 365.1` units.
+- **Safety stock & ROP**: `SS = z * daily_std * sqrt(lead_time)`, `ROP = daily_demand * lead_time + SS`.
+- **ABC Pareto**: sort SKUs by `annual_demand * unit_cost`; A ≤ 80% cumulative value, B ≤ 95%, C > 95%.
+- **2-opt routing**: iteratively reverse tour segments whenever Euclidean distance decreases until local optimum.
+- **Carbon-adjusted freight cost**: `direct_cost + (co2e_kg / 1000) * carbon_price_gbp_per_tonne`, plus Pareto frontier check across `(cost, CO2e, transit_days)`.
 
-## Safety story (interviewers probe this)
+## Safety & governance story (what interviewers probe)
 
-- SQL: single SELECT only, write keywords banned, comments banned, read-only DB connection, row cap. A prompt cannot delete data.
-- Injection: known patterns blocked before planning; PII redacted.
-- Tools: allow-list; the MCP server rejects unlisted tools.
-- External actions: human approval gate; approval cannot be replayed twice.
-- Grounding: critic traces answer numbers back to evidence; weak evidence means refusal.
+- **SQL**: single `SELECT`/`WITH` only, DDL/DML/PRAGMA/catalogue tables blocked, comments blocked, parameterised `?` bindings, SQLite `?mode=ro` read-only URI, row cap, and a **real monotonic wall-clock timeout** in `set_progress_handler`.
+- **Prompt & indirect injection**: NFKC normalisation, zero-width stripping, embedded base64 payload decoding, plus chunk-level screening before RAG synthesis.
+- **PII redaction**: emails, UK mobile numbers, cards, NI numbers, UK postcodes, and GB IBANs redacted prior to planning and logging.
+- **Tools**: strict allow-list enforced by MCP `tools/call`.
+- **External actions**: halt at `pending_approval` in an isolated SQLite `audit.db` with TTL and atomic `UPDATE ... WHERE status = 'pending'` replay protection.
+- **Grounding**: critic verifies numeric claims trace directly to evidence excerpts and computes `faithfulness_score`.
 
-## Where it fails (say this before they find it)
+## Honest limits (state proactively)
 
-- Deterministic agents, not LLM reasoning; template SQL covers listed intents only.
-- TF-IDF misses synonyms that neural embeddings catch.
-- Synthetic data; freight factors illustrative.
-- Eval set is 30 cases, a regression gate, not a benchmark claim.
-
-## Practice tasks
-
-1. Add a SQL template and an eval case for it. Run `make eval`.
-2. Change the refusal threshold and watch refusal/retrieval cases trade off.
-3. Add an MCP tool with allow-list entry and a test.
-4. Break the critic on purpose; see which test catches it.
+- Default agents are deterministic (optional OpenAI-compatible/Ollama LLM adapter is disabled unless configured).
+- Template SQL covers listed analytical intents; unmapped queries explicitly decline rather than guessing (unless an LLM provider is configured, in which case output still passes `validate_sql` and read-only execution).
+- TF-IDF + synonym expansion handles domain abbreviations cleanly but is not a dense neural embedding model (swap behind `VectorBackend` when scaling).
+- All documents, SQLite rows, and freight mode factors are synthetic sample data.
+- 64 golden cases act as a fast deterministic regression gate, not a real-world benchmark.
