@@ -21,6 +21,19 @@ Most agent demos are thin chat wrappers with no evals, no guardrails, and invent
 3. **Multi-agent orchestration + Full MCP** — Planner, Researcher, SQL Analyst, Inventory/ABC/Route/Freight Optimisers, Grounding Critic, persistent single-use Human Approval Gate, optional `LLMProvider`, and an MCP JSON-RPC 2.0 server exposing **8 allow-listed tools, 12 resources, and 3 prompt templates**.
 4. **Evals & LLMOps** — 64-case golden regression suite across 7 categories, numeric faithfulness verification, per-step latency (`p50`/`p95`) and cost tracing, and automated CI regression gates.
 
+## Features
+
+- **Multi-agent orchestration:** planner, researcher, SQL analyst, inventory/ABC/route/freight optimisers, grounding critic and persistent human approval.
+- **Hybrid RAG:** BM25 plus TF-IDF vector search, reciprocal-rank fusion, domain synonym expansion, section-aware chunking, citations, indirect-injection filtering and refusal on weak evidence.
+- **Safe analytics:** parameterised read-only text-to-SQL, single-statement validation, catalogue blocking, row cap and wall-clock timeout.
+- **Operations research:** EOQ and safety-stock sensitivity, Pareto ABC classification, nearest-neighbour plus 2-opt routing, and freight cost/carbon/transit Pareto comparison.
+- **Full MCP server:** 8 allow-listed tools, 12 resources and 3 prompt templates over stdio JSON-RPC 2.0.
+- **FastAPI and Web Dashboard:** REST endpoints, SSE step streaming, approval queue, SQL explorer, optimiser visualisers and eval dashboard.
+- **Guardrails:** prompt-injection and obfuscation screening, embedded-payload checks, UK PII redaction, tool allow-list and atomic single-use approvals.
+- **Evals and tracing:** 64 golden cases across 7 categories, strict CI regression gate, faithfulness checks, latency and cost tracing.
+- **Local-first:** deterministic $0.00 default with no API key, synthetic labelled data, Docker support and optional OpenAI-compatible or Ollama provider behind the same safety controls.
+- **Repository security:** Dependabot updates, least-privilege workflow permissions, CodeQL analysis and a private vulnerability reporting policy in [SECURITY.md](SECURITY.md).
+
 ## Measured results (local run, 29 Dec 2026)
 
 | Metric | Result |
@@ -140,6 +153,10 @@ docs/              architecture diagram, measured eval report & audit checklist
 - Template text-to-SQL covers the analytical patterns in `sql_agent.py`; unmapped questions explicitly decline rather than guessing a query (in LLM mode, generated SQL still passes `validate_sql` and read-only execution).
 - Retrieval uses TF-IDF cosine vectors + domain synonym expansion rather than dense neural embeddings; the `VectorBackend` Protocol allows swapping in pgvector or sentence-transformers without changing the retriever, API, or evals.
 - Approved external actions (`write_report`, `send_email`, `place_order`) are simulated locally and recorded in `audit.db`; nothing is sent externally.
+
+## Security
+
+External actions stop for human approval and are simulated locally. SQL is read-only and validated, retrieved text is screened for indirect prompt injection, PII is redacted, and MCP tools are allow-listed. Dependencies and GitHub Actions are monitored by Dependabot, Python code is analysed by CodeQL, and workflows use least-privilege permissions. Report vulnerabilities privately through GitHub Security Advisories. See [SECURITY.md](SECURITY.md).
 
 ## Licence
 
