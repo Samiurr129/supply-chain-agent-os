@@ -1,5 +1,10 @@
 # Supply Chain Agent OS
 
+**[Live 3D demo](https://samiurr129.github.io/supply-chain-agent-os/demo/)**
+
+[![3D demo preview](docs/demo/preview.png)](https://samiurr129.github.io/supply-chain-agent-os/demo/)
+
+
 [![CI](https://github.com/Samiurr129/supply-chain-agent-os/actions/workflows/ci.yml/badge.svg)](https://github.com/Samiurr129/supply-chain-agent-os/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
