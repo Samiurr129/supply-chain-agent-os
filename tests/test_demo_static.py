@@ -1,7 +1,13 @@
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "docs" / "demo" / "index.html"
+
+ALLOWED_URLS = {
+    "https://samiurr129.github.io/supply-chain-agent-os/demo/",
+    "https://samiurr129.github.io/supply-chain-agent-os/demo/preview.png",
+}
 
 
 def test_3d_demo_is_self_contained_and_labelled_synthetic():
@@ -10,7 +16,15 @@ def test_3d_demo_is_self_contained_and_labelled_synthetic():
     assert "synthetic data" in html.lower()
     assert "64/64 evals" in html
     assert "http://" not in html
-    assert "https://" not in html
+    urls = set(re.findall(r"https?://[^\s\"'<>]+", html))
+    assert urls <= ALLOWED_URLS
+    assert not re.search(
+        r"<(?:script|link|img|iframe|source|video|audio)\b[^>]*"
+        r"(?:src|href)\s*=\s*[\"']https?://",
+        html,
+        re.IGNORECASE,
+    )
+    assert not re.search(r"@import\s+(?:url\()?\s*[\"']?https?://", html, re.IGNORECASE)
     assert "api_key" not in html.lower()
     assert "password" not in html.lower()
 
