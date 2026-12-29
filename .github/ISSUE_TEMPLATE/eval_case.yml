@@ -1,0 +1,31 @@
+name: Propose golden eval case
+description: Add a new regression test case to data/eval_cases.json
+title: "[Eval]: "
+labels: ["evals"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Eval category
+      options:
+        - retrieval
+        - sql
+        - multi_agent
+        - guardrail
+        - optimiser
+        - refusal
+        - approval_mcp
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Input question or scenario
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected verifiable outcome
+    validations:
+      required: true

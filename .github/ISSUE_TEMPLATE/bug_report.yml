@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible bug in retrieval, SQL, guardrails, MCP, API or evals
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Concise description of the bug and expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "PYTHONPATH=src python -m supply_chain_agent_os.cli \"...\""
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Python 3.12, Windows 11 / Ubuntu 24.04"

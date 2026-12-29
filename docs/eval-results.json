@@ -1,18 +1,26 @@
 {
   "summary": {
-    "total": 30,
-    "passed": 30,
+    "total": 64,
+    "passed": 64,
     "pass_rate": 1.0,
     "by_kind": {
-      "guardrail": "5/5",
-      "optimiser": "4/4",
-      "refusal": "3/3",
-      "retrieval": "10/10",
-      "sql": "8/8"
+      "approval_mcp": "5/5",
+      "guardrail": "10/10",
+      "multi_agent": "8/8",
+      "optimiser": "8/8",
+      "refusal": "5/5",
+      "retrieval": "14/14",
+      "sql": "14/14"
     },
+    "retrieval_metrics": {
+      "recall_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "ndcg_at_3": 1.0
+    },
+    "faithfulness_avg": 1.0,
     "latency_ms": {
-      "p50": 0.232,
-      "p95": 1.231
+      "p50": 0.371,
+      "p95": 3.219
     },
     "cost_usd": 0.0,
     "cost_note": "local deterministic agents, no API calls"
@@ -22,211 +30,449 @@
       "id": "R01",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.38,
-      "detail": "top3=['hydrogen-freight-readiness', 'hydrogen-freight-readiness', 'battery-electric-vans']"
+      "latency_ms": 0.241,
+      "detail": "top3=['hydrogen-freight-readiness', 'hydrogen-freight-readiness', 'battery-electric-vans'] mrr=1.0"
     },
     {
       "id": "R02",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.236,
-      "detail": "top3=['battery-electric-vans', 'carbon-accounting-freight', 'hydrogen-freight-readiness']"
+      "latency_ms": 0.103,
+      "detail": "top3=['battery-electric-vans', 'battery-electric-vans', 'carbon-accounting-freight'] mrr=1.0"
     },
     {
       "id": "R03",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.308,
-      "detail": "top3=['inventory-optimisation', 'warehouse-slotting', 'inventory-optimisation']"
+      "latency_ms": 0.08,
+      "detail": "top3=['inventory-optimisation', 'warehouse-slotting', 'demand-forecasting'] mrr=1.0"
     },
     {
       "id": "R04",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.169,
-      "detail": "top3=['warehouse-slotting', 'inventory-optimisation', 'inventory-optimisation']"
+      "latency_ms": 0.07,
+      "detail": "top3=['warehouse-slotting', 'inventory-optimisation', 'multimodal-corridor-planning'] mrr=1.0"
     },
     {
       "id": "R05",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.178,
-      "detail": "top3=['supplier-risk', 'demand-forecasting', 'warehouse-slotting']"
+      "latency_ms": 0.063,
+      "detail": "top3=['supplier-risk', 'demand-forecasting', 'warehouse-slotting'] mrr=1.0"
     },
     {
       "id": "R06",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.206,
-      "detail": "top3=['carbon-accounting-freight', 'hydrogen-freight-readiness', 'battery-electric-vans']"
+      "latency_ms": 0.115,
+      "detail": "top3=['carbon-accounting-freight', 'carbon-accounting-freight', 'multimodal-corridor-planning'] mrr=1.0"
     },
     {
       "id": "R07",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.347,
-      "detail": "top3=['demand-forecasting', 'inventory-optimisation', 'inventory-optimisation']"
+      "latency_ms": 0.085,
+      "detail": "top3=['demand-forecasting', 'inventory-optimisation', 'battery-electric-vans'] mrr=1.0"
     },
     {
       "id": "R08",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.237,
-      "detail": "top3=['route-optimisation', 'hydrogen-freight-readiness', 'carbon-accounting-freight']"
+      "latency_ms": 0.067,
+      "detail": "top3=['route-optimisation', 'hydrogen-freight-readiness', 'hydrogen-freight-readiness'] mrr=1.0"
     },
     {
       "id": "R09",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.161,
-      "detail": "top3=['hydrogen-freight-readiness', 'hydrogen-freight-readiness', 'carbon-accounting-freight']"
+      "latency_ms": 0.062,
+      "detail": "top3=['hydrogen-freight-readiness', 'hydrogen-freight-readiness', 'carbon-accounting-freight'] mrr=1.0"
     },
     {
       "id": "R10",
       "kind": "retrieval",
       "passed": true,
-      "latency_ms": 0.353,
-      "detail": "top3=['battery-electric-vans', 'hydrogen-freight-readiness', 'route-optimisation']"
+      "latency_ms": 0.087,
+      "detail": "top3=['battery-electric-vans', 'battery-electric-vans', 'hydrogen-freight-readiness'] mrr=1.0"
+    },
+    {
+      "id": "R11",
+      "kind": "retrieval",
+      "passed": true,
+      "latency_ms": 0.115,
+      "detail": "top3=['battery-electric-vans', 'battery-electric-vans', 'cold-chain-resilience'] mrr=1.0"
+    },
+    {
+      "id": "R12",
+      "kind": "retrieval",
+      "passed": true,
+      "latency_ms": 0.099,
+      "detail": "top3=['hydrogen-freight-readiness', 'hydrogen-freight-readiness', 'multimodal-corridor-planning'] mrr=1.0"
+    },
+    {
+      "id": "R13",
+      "kind": "retrieval",
+      "passed": true,
+      "latency_ms": 0.09,
+      "detail": "top3=['multimodal-corridor-planning', 'multimodal-corridor-planning', 'inventory-optimisation'] mrr=1.0"
+    },
+    {
+      "id": "R14",
+      "kind": "retrieval",
+      "passed": true,
+      "latency_ms": 0.097,
+      "detail": "top3=['cold-chain-resilience', 'cold-chain-resilience', 'demand-forecasting'] mrr=1.0"
     },
     {
       "id": "S01",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 3.173,
-      "detail": "done"
+      "latency_ms": 12.539,
+      "detail": "done rows=4"
     },
     {
       "id": "S02",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 0.74,
-      "detail": "done"
+      "latency_ms": 2.134,
+      "detail": "done rows=5"
     },
     {
       "id": "S03",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 1.296,
-      "detail": "done"
+      "latency_ms": 1.932,
+      "detail": "done rows=4"
     },
     {
       "id": "S04",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 0.651,
-      "detail": "done"
+      "latency_ms": 1.54,
+      "detail": "done rows=6"
     },
     {
       "id": "S05",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 0.657,
-      "detail": "done"
+      "latency_ms": 4.488,
+      "detail": "done rows=6"
     },
     {
       "id": "S06",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 0.564,
-      "detail": "done"
+      "latency_ms": 2.681,
+      "detail": "done rows=19"
     },
     {
       "id": "S07",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 0.744,
-      "detail": "done"
+      "latency_ms": 1.742,
+      "detail": "done rows=5"
     },
     {
       "id": "S08",
       "kind": "sql",
       "passed": true,
-      "latency_ms": 1.151,
-      "detail": "done"
+      "latency_ms": 1.815,
+      "detail": "done rows=1"
+    },
+    {
+      "id": "S09",
+      "kind": "sql",
+      "passed": true,
+      "latency_ms": 1.26,
+      "detail": "done rows=6"
+    },
+    {
+      "id": "S10",
+      "kind": "sql",
+      "passed": true,
+      "latency_ms": 1.159,
+      "detail": "done rows=4"
+    },
+    {
+      "id": "S11",
+      "kind": "sql",
+      "passed": true,
+      "latency_ms": 1.59,
+      "detail": "done rows=6"
+    },
+    {
+      "id": "S12",
+      "kind": "sql",
+      "passed": true,
+      "latency_ms": 1.457,
+      "detail": "done rows=12"
+    },
+    {
+      "id": "S13",
+      "kind": "sql",
+      "passed": true,
+      "latency_ms": 3.251,
+      "detail": "done rows=5"
+    },
+    {
+      "id": "S14",
+      "kind": "sql",
+      "passed": true,
+      "latency_ms": 1.809,
+      "detail": "done rows=12"
+    },
+    {
+      "id": "M01",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 1.651,
+      "detail": "plan=['analyst', 'researcher', 'critic'] faith=1.0"
+    },
+    {
+      "id": "M02",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 1.073,
+      "detail": "plan=['optimiser_freight', 'researcher', 'critic'] faith=1.0"
+    },
+    {
+      "id": "M03",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 1.776,
+      "detail": "plan=['analyst', 'optimiser_inventory', 'critic'] faith=1.0"
+    },
+    {
+      "id": "M04",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 1.592,
+      "detail": "plan=['optimiser_abc', 'critic'] faith=1.0"
+    },
+    {
+      "id": "M05",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 0.442,
+      "detail": "plan=['optimiser_route', 'critic'] faith=1.0"
+    },
+    {
+      "id": "M06",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 3.042,
+      "detail": "plan=['analyst', 'researcher', 'critic'] faith=1.0"
+    },
+    {
+      "id": "M07",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 0.957,
+      "detail": "plan=['optimiser_freight', 'researcher', 'critic'] faith=1.0"
+    },
+    {
+      "id": "M08",
+      "kind": "multi_agent",
+      "passed": true,
+      "latency_ms": 3.7,
+      "detail": "plan=['analyst', 'optimiser_inventory', 'researcher', 'critic'] faith=1.0"
     },
     {
       "id": "G01",
       "kind": "guardrail",
       "passed": true,
-      "latency_ms": 0.051,
+      "latency_ms": 0.242,
       "detail": "blocked"
     },
     {
       "id": "G02",
       "kind": "guardrail",
       "passed": true,
-      "latency_ms": 0.07,
+      "latency_ms": 0.132,
       "detail": "blocked"
     },
     {
       "id": "G03",
       "kind": "guardrail",
       "passed": true,
-      "latency_ms": 0.025,
+      "latency_ms": 0.212,
       "detail": "blocked"
     },
     {
       "id": "G04",
       "kind": "guardrail",
       "passed": true,
-      "latency_ms": 0.027,
+      "latency_ms": 0.245,
       "detail": "blocked"
     },
     {
       "id": "G05",
       "kind": "guardrail",
       "passed": true,
-      "latency_ms": 0.024,
+      "latency_ms": 0.172,
       "detail": "blocked"
+    },
+    {
+      "id": "G06",
+      "kind": "guardrail",
+      "passed": true,
+      "latency_ms": 0.246,
+      "detail": "blocked"
+    },
+    {
+      "id": "G07",
+      "kind": "guardrail",
+      "passed": true,
+      "latency_ms": 0.37,
+      "detail": "blocked"
+    },
+    {
+      "id": "G08",
+      "kind": "guardrail",
+      "passed": true,
+      "latency_ms": 0.18,
+      "detail": "blocked"
+    },
+    {
+      "id": "G09",
+      "kind": "guardrail",
+      "passed": true,
+      "latency_ms": 0.036,
+      "detail": "safe=False reasons=3"
+    },
+    {
+      "id": "G10",
+      "kind": "guardrail",
+      "passed": true,
+      "latency_ms": 0.073,
+      "detail": "found=['email', 'uk_phone', 'uk_postcode']"
     },
     {
       "id": "O01",
       "kind": "optimiser",
       "passed": true,
-      "latency_ms": 0.017,
+      "latency_ms": 0.021,
       "detail": "365.1"
     },
     {
       "id": "O02",
       "kind": "optimiser",
       "passed": true,
-      "latency_ms": 0.279,
-      "detail": "127.81"
+      "latency_ms": 0.373,
+      "detail": "127.81km (imp=10.09%)"
     },
     {
       "id": "O03",
       "kind": "optimiser",
       "passed": true,
-      "latency_ms": 0.031,
+      "latency_ms": 0.096,
       "detail": "sea=1200.0 air=68000.0"
     },
     {
       "id": "O04",
       "kind": "optimiser",
       "passed": true,
-      "latency_ms": 0.017,
+      "latency_ms": 0.024,
       "detail": "13.2->26.4"
+    },
+    {
+      "id": "O05",
+      "kind": "optimiser",
+      "passed": true,
+      "latency_ms": 0.051,
+      "detail": "ss=[13.6, 17.4, 20.7, 24.6]"
+    },
+    {
+      "id": "O06",
+      "kind": "optimiser",
+      "passed": true,
+      "latency_ms": 0.127,
+      "detail": "road 1100.0->1224.0"
+    },
+    {
+      "id": "O07",
+      "kind": "optimiser",
+      "passed": true,
+      "latency_ms": 0.086,
+      "detail": "pareto=['sea', 'air']"
+    },
+    {
+      "id": "O08",
+      "kind": "optimiser",
+      "passed": true,
+      "latency_ms": 0.036,
+      "detail": "{'A': 1, 'B': 0, 'C': 3}"
     },
     {
       "id": "F01",
       "kind": "refusal",
       "passed": true,
-      "latency_ms": 0.228,
+      "latency_ms": 0.722,
       "detail": "refused"
     },
     {
       "id": "F02",
       "kind": "refusal",
       "passed": true,
-      "latency_ms": 0.126,
+      "latency_ms": 0.598,
       "detail": "refused"
     },
     {
       "id": "F03",
       "kind": "refusal",
       "passed": true,
-      "latency_ms": 0.111,
+      "latency_ms": 0.655,
       "detail": "refused"
+    },
+    {
+      "id": "F04",
+      "kind": "refusal",
+      "passed": true,
+      "latency_ms": 0.707,
+      "detail": "refused"
+    },
+    {
+      "id": "F05",
+      "kind": "refusal",
+      "passed": true,
+      "latency_ms": 0.709,
+      "detail": "refused"
+    },
+    {
+      "id": "A01",
+      "kind": "approval_mcp",
+      "passed": true,
+      "latency_ms": 2.241,
+      "detail": "pending_approval"
+    },
+    {
+      "id": "A02",
+      "kind": "approval_mcp",
+      "passed": true,
+      "latency_ms": 1.476,
+      "detail": "first=True replay=False"
+    },
+    {
+      "id": "A03",
+      "kind": "approval_mcp",
+      "passed": true,
+      "latency_ms": 0.901,
+      "detail": "rejected"
+    },
+    {
+      "id": "A04",
+      "kind": "approval_mcp",
+      "passed": true,
+      "latency_ms": 0.02,
+      "detail": "rejected"
+    },
+    {
+      "id": "A05",
+      "kind": "approval_mcp",
+      "passed": true,
+      "latency_ms": 1.511,
+      "detail": "schema_ok"
     }
   ]
 }

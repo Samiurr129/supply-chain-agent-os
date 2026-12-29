@@ -1,13 +1,49 @@
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
-  test:
+  lint-test-eval:
+    name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -r requirements-dev.txt
-      - run: PYTHONPATH=src python -m pytest -q
-      - name: Eval harness (30 cases)
-        run: PYTHONPATH=src python -m supply_chain_agent_os.evals
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint with Ruff
+        run: ruff check src tests scripts
+      - name: Unit & integration tests with coverage
+        run: PYTHONPATH=src python -m pytest -q --cov=supply_chain_agent_os --cov-report=term-missing
+      - name: Golden eval harness (regression gate)
+        run: PYTHONPATH=src python -m supply_chain_agent_os.evals --strict
+      - name: Upload eval report artefact
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results-py312
+          path: docs/eval-results.json
+
+  docker-build:
+    name: Docker image verification
+    runs-on: ubuntu-latest
+    needs: lint-test-eval
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t supply-chain-agent-os:ci .

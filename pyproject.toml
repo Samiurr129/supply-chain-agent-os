@@ -4,16 +4,43 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "supply-chain-agent-os"
-version = "0.1.0"
-description = "Production-style multi-agent system for supply chain and freight research"
+version = "0.2.0"
+description = "Production-style multi-agent system for supply chain and SME freight research: hybrid RAG, safe text-to-SQL, optimisation, MCP server, guardrails, persistent human approvals, Web UI and 64-case eval harness."
+readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.10"
-dependencies = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "pydantic>=2"]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "httpx>=0.27"]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "httpx>=0.27",
+    "ruff>=0.6",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+supply-chain-agent = "supply_chain_agent_os.cli:main"
+supply-chain-mcp = "supply_chain_agent_os.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+supply_chain_agent_os = ["static/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
