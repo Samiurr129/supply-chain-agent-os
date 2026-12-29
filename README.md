@@ -12,6 +12,12 @@ It runs **locally with no API key ($0.00)** by default — deterministic agents 
 
 ![Architecture](docs/architecture.png)
 
+## 3D moving demo
+
+**[Open the interactive 3D demo](https://samiurr129.github.io/supply-chain-agent-os/demo/)** after GitHub Pages is enabled, or open [`docs/demo/index.html`](docs/demo/index.html) locally.
+
+The self-contained demo animates a port, container ship, cranes, warehouse, depot, city customers and moving trucks in 3D. Switch between normal operations, coastal flood, port blockade and heatwave scenarios; drag to orbit, scroll to zoom, change simulation speed, watch service, delay, cost and carbon metrics move, follow the planner → researcher → analyst → optimiser → critic → human approval flow, then approve the reroute. Synthetic data only, no API key, no tracking and no external calls.
+
 ## Why this exists
 
 Most agent demos are thin chat wrappers with no evals, no guardrails, and invented metrics. This repository demonstrates the production engineering layers instead:
@@ -33,6 +39,7 @@ Most agent demos are thin chat wrappers with no evals, no guardrails, and invent
 - **Evals and tracing:** 64 golden cases across 7 categories, strict CI regression gate, faithfulness checks, latency and cost tracing.
 - **Local-first:** deterministic $0.00 default with no API key, synthetic labelled data, Docker support and optional OpenAI-compatible or Ollama provider behind the same safety controls.
 - **Repository security:** Dependabot updates, least-privilege workflow permissions, CodeQL analysis and a private vulnerability reporting policy in [SECURITY.md](SECURITY.md).
+- **3D moving demo:** interactive port-to-city disruption stress test in [`docs/demo/index.html`](docs/demo/index.html), ready for GitHub Pages, with natural and anthropogenic scenarios, live metrics and the full agent approval flow.
 
 ## Measured results (local run, 29 Dec 2026)
 
