@@ -34,7 +34,7 @@ jobs:
         run: PYTHONPATH=src python -m supply_chain_agent_os.evals --strict
       - name: Upload eval report artefact
         if: matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eval-results-py312
           path: docs/eval-results.json
